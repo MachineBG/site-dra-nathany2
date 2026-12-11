@@ -380,6 +380,8 @@ const CONFIG = {
   resposta: "no mesmo dia",            // prazo real de resposta
   horarios: "segunda a sexta, inclusive à noite",
   ga4: "",                             // ex.: "G-XXXXXXX" (Google Analytics)
+  googleAds: "AW-828957492",           // ID da conta Google Ads
+  googleAdsLabel: "",                  // rótulo da conversão "Clique no WhatsApp"
   metaPixel: "",                       // ex.: "1234567890" (Meta / Instagram Ads)
   googleAvaliacoes: "",                // link do perfil no Google
   avaliacoes: [                        // SOMENTE avaliações reais, com autorização
@@ -396,11 +398,14 @@ document.querySelectorAll("a.wa").forEach(a=>{a.href=waDireto;a.target="_blank";
 if(CONFIG.valor){document.getElementById("micro-valor").textContent=" · Consulta: "+CONFIG.valor; document.querySelectorAll('[data-cfg="valor"]').forEach(e=>e.textContent=CONFIG.valor);}
 /* rastreamento de conversão */
 function lead(onde){
-  try{window.gtag&&gtag("event","generate_lead",{method:"whatsapp",botao:onde,origem});}catch{}
+  try{ if(window.gtag){ gtag("event","generate_lead",{method:"whatsapp",botao:onde,origem});
+    if(CONFIG.googleAds&&CONFIG.googleAdsLabel) gtag("event","conversion",{send_to:CONFIG.googleAds+"/"+CONFIG.googleAdsLabel}); } }catch{}
   try{window.fbq&&fbq("track","Contact",{botao:onde,origem});}catch{}
 }
-if(CONFIG.ga4){const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.ga4;document.head.appendChild(s);
-  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",CONFIG.ga4);}
+const tagId=CONFIG.ga4||CONFIG.googleAds;
+if(tagId){const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+tagId;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());
+  if(CONFIG.ga4) gtag("config",CONFIG.ga4); if(CONFIG.googleAds) gtag("config",CONFIG.googleAds,{allow_ad_personalization_signals:false});}
 if(CONFIG.metaPixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CONFIG.metaPixel);fbq("track","PageView");}
 /* avaliações reais */
 if(CONFIG.avaliacoes.length){const box=document.getElementById("reviews");
