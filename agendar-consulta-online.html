@@ -56,6 +56,9 @@ section{padding-block:clamp(3rem,7vw,5rem)}
 .btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 8px 22px rgb(31 168 85 / .28)}
 .btn-wa:hover{filter:brightness(1.06)}
 .btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-main-final{background:var(--accent);color:var(--surface)}
 .btn-ghost{background:transparent;color:var(--deep-ink);box-shadow:inset 0 0 0 1.5px var(--deep-muted)}
 
 /* topo enxuto */
@@ -92,8 +95,7 @@ section{padding-block:clamp(3rem,7vw,5rem)}
   .hero .wrap{grid-template-columns:1fr;gap:2rem}
   .photo-card{display:none}
   .hero-text .hello{display:flex}
-  .hero .ctas .btn-wa{width:100%}
-  .hero .ctas .btn-ghost{display:none}
+  .hero .ctas .btn{width:100%}
   .hero h1{font-size:2.1rem}
   .photo-card img{aspect-ratio:1/1}
   .photo-card img{max-height:260px}
@@ -197,7 +199,7 @@ footer strong{color:var(--ink)}
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/"><b>Dra. Nathany Teixeira</b><small>Médica · CRM-SP 242015</small></a>
-    <a class="btn btn-wa wa" href="#" data-origem="topo">Agendar</a>
+    <a class="btn btn-gold" href="/agenda.html">Agendar</a>
   </div>
 </header>
 
@@ -210,11 +212,10 @@ footer strong{color:var(--ink)}
       <h1>Consulta médica online, por vídeo, <em>de onde você estiver.</em></h1>
       <p class="lead">Sono ruim, preocupação que não desliga, cansaço que não passa. Converse com uma médica que tem tempo para ouvir você, sem fila e sem sair de casa.</p>
       <div class="ctas">
-        <a class="btn btn-wa wa" href="#" data-origem="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Ver horários pelo WhatsApp</a>
-        <a class="btn btn-ghost" href="#como">Como funciona</a>
+        <a class="btn btn-gold" href="/agenda.html"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:currentColor;flex:none"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9ZM8 13h3v3H8v-3Z"/></svg>Agendar e pagar online</a>
+        <a class="btn btn-ghost wa" href="#" data-origem="hero"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:currentColor;flex:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Tirar dúvidas no WhatsApp</a>
       </div>
-      <a class="agenda-link" href="/agenda.html" style="color:var(--gold)">Ou escolha seu horário e pague online</a>
-      <p class="micro">Resposta <b data-cfg="resposta">no mesmo dia</b> · Atendimento para todo o Brasil<span id="micro-valor"></span></p>
+      <p class="micro">Escolha o horário, pague por <b>Pix ou cartão</b> e receba o link da consulta · Atendimento para todo o Brasil<span id="micro-valor"></span></p>
       <ul class="ticks">
         <li>Horários à noite</li><li>Receita digital</li><li>Sigilo médico</li><li>Recibo para reembolso</li>
       </ul>
@@ -299,10 +300,10 @@ footer strong{color:var(--ink)}
     <div class="book-side">
       <span class="eyebrow">Agendamento</span>
       <h2>Vamos marcar sua consulta?</h2>
-      <p class="lead">Preencha e a mensagem abre pronta no WhatsApp. Não precisa contar detalhes de saúde aqui; isso fica para a consulta, com sigilo.</p>
+      <p class="lead">Escolha o dia e o horário na agenda online e pague por Pix ou cartão. Tem alguma dúvida antes? Mande uma mensagem pelo WhatsApp ao lado.</p>
       <p class="copy">WhatsApp: <b data-cfg="whatsappTexto">(11) 98394-1062</b> <button type="button" id="copiar">Copiar número</button></p>
       <p class="micro">Horários: <b data-cfg="horarios">segunda a sexta, inclusive à noite</b></p>
-      <a class="btn btn-ghost" href="/agenda.html" style="align-self:flex-start">Escolher horário e pagar online</a>
+      <a class="btn btn-gold" href="/agenda.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:currentColor;flex:none"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9ZM8 13h3v3H8v-3Z"/></svg>Escolher horário e pagar online</a>
     </div>
     <form id="form-agenda" novalidate>
       <label for="f-nome">Seu nome<input id="f-nome" name="nome" autocomplete="given-name" required placeholder="Como prefere ser chamado(a)"></label>
@@ -317,7 +318,7 @@ footer strong{color:var(--ink)}
       <label for="f-tipo">Tipo de consulta
         <select id="f-tipo" name="tipo"><option>Primeira consulta</option><option>Retorno</option></select>
       </label>
-      <button class="btn btn-wa" type="submit">Ver horários no WhatsApp</button>
+      <button class="btn btn-wa" type="submit">Enviar dúvida no WhatsApp</button>
       <p class="small">Ao continuar, você abre uma conversa no WhatsApp. Nenhum dado fica salvo neste site.</p>
       <p class="small" id="f-msg" role="status"></p>
     </form>
@@ -344,8 +345,9 @@ footer strong{color:var(--ink)}
 <section class="final band">
   <div class="wrap">
     <h2>Cuidar de você pode começar hoje.</h2>
-    <p>Mande uma mensagem e escolha um horário que caiba na sua rotina, inclusive à noite.</p>
-    <a class="btn btn-wa wa" href="#" data-origem="final"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Ver horários pelo WhatsApp</a>
+    <p>Escolha um horário que caiba na sua rotina, inclusive à noite, e pague online.</p>
+    <a class="btn btn-main-final" href="/agenda.html"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:currentColor;flex:none"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9ZM8 13h3v3H8v-3Z"/></svg>Agendar e pagar online</a>
+    <a class="wa" href="#" data-origem="final">Prefere tirar dúvidas antes? Fale no WhatsApp</a>
   </div>
 </section>
 </main>
@@ -358,7 +360,7 @@ footer strong{color:var(--ink)}
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><span><b>Consulta online</b><br>Resposta no mesmo dia</span><a class="btn btn-wa wa" href="#" data-origem="barra">Agendar</a></div>
+<div class="mbar" id="mbar"><span><b>Consulta online</b><br>Pix ou cartão</span><a class="btn btn-main-final" href="/agenda.html">Agendar online</a></div>
 
 <script>
 /* ===== EDITE AQUI ===== */
@@ -382,7 +384,7 @@ let origem="site";
 try{const q=new URLSearchParams(location.search); origem=q.get("utm_source")||(q.get("gclid")?"google-ads":"")||"site";}catch(e){}
 const viaAnuncio = origem!=="site";
 const base="https://wa.me/"+CONFIG.whatsapp+"?text=";
-const msgPadrao="Olá, "+CONFIG.nome+"! Vi sua página de consulta online"+(viaAnuncio?" (pelo anúncio)":"")+" e gostaria de saber os horários disponíveis.";
+const msgPadrao="Olá, "+CONFIG.nome+"! Vi sua página de consulta online"+(viaAnuncio?" (pelo anúncio)":"")+" e gostaria de tirar uma dúvida sobre a consulta online.";
 document.querySelectorAll("a.wa").forEach(a=>{
   a.href=base+encodeURIComponent(msgPadrao); a.target="_blank"; a.rel="noopener";
   a.addEventListener("click",()=>lead(a.dataset.origem||"botao"));
