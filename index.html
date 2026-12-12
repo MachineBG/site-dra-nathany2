@@ -78,6 +78,8 @@ section{padding-block:clamp(3rem,7vw,5.5rem)}
 .hello b{font-weight:600}
 .hello small{color:var(--muted);font-size:.8rem}
 .hello i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1FA855;margin-right:.35rem;font-style:normal}
+.agenda-link{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;text-decoration:none}
+.agenda-link::after{content:"→"}
 .btn.wa-green{background:#1FA855;color:#fff}
 @media(max-width:820px){.hero{background:linear-gradient(180deg,var(--accent-soft),var(--bg) 85%);padding-block:1.6rem 3rem}.hero .wrap{grid-template-columns:1fr;gap:1.4rem}.portrait{display:none}.hello{display:flex}.hero .text{gap:1.1rem}.hero .p-h1{font-size:2rem}.hero .ctas .btn.big{width:100%}.hero .ctas .ghost{display:none}}
 .micro{font-size:.9rem;color:var(--muted);margin-top:-.4rem}
@@ -206,6 +208,7 @@ footer strong{color:var(--ink)}
         <a class="btn big wa wa-green" href="#" data-origem="hero"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:currentColor;flex:none"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Ver horários pelo WhatsApp</a>
         <a class="btn ghost" href="#como">Como funciona</a>
       </div>
+      <a class="agenda-link" href="agenda.html">Ou escolha seu horário e pague online</a>
       <p class="micro">Resposta pelo WhatsApp <b data-cfg="resposta">no mesmo dia</b> · Atendimento para todo o Brasil<span id="micro-valor"></span></p>
       <ul class="chips">
         <li>Horários à noite</li><li>Sigilo absoluto</li><li>Receita digital</li><li>Recibo para reembolso</li>
@@ -333,6 +336,7 @@ footer strong{color:var(--ink)}
       <h2>Vamos marcar sua primeira consulta?</h2>
       <p class="lead">Preencha os dados e a mensagem abre pronta no WhatsApp. Não precisa contar detalhes de saúde aqui; isso fica para a consulta.</p>
       <div class="copy"><span>WhatsApp: <b data-cfg="whatsappTexto">(11) 98394-1062</b></span><button type="button" id="copiar">Copiar número</button></div>
+      <a class="btn" href="agenda.html" style="align-self:flex-start">Escolher horário e pagar online</a>
       <div class="crisis"><b>Atenção</b><span>Em emergência, ligue 192 ou 188. Este canal não é monitorado 24 horas.</span></div>
     </div>
     <form id="form-agenda" novalidate>
