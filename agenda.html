@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agendar Consulta Online | Escolha o Horário | Dra. Nathany Teixeira</title>
+<meta name="description" content="Escolha o dia e o horário da sua consulta médica online com a Dra. Nathany Teixeira (CRM-SP 242015), faça o pagamento pelo Mercado Pago e garanta seu atendimento por vídeo.">
+<link rel="canonical" href="https://www.dranathanyteixeira.com.br/agenda.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#173B37">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Agende sua consulta online · Dra. Nathany Teixeira">
+<meta property="og:description" content="Escolha o horário, pague pelo Mercado Pago e pronto. Consulta médica online por vídeo para todo o Brasil.">
+<meta property="og:url" content="https://www.dranathanyteixeira.com.br/agenda.html">
+<meta property="og:image" content="https://www.dranathanyteixeira.com.br/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: uma coluna estreita, três etapas em cartões (horário, dados, pagamento), cabeçalho verde-escuro igual ao da página de agendamento. */
+:root{
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#1B2928; --muted:#5A6B69; --line:#D5DDDB;
+  --accent:#2E6B64; --accent-soft:#E1ECEA; --deep:#173B37; --deep-ink:#EAF2F0; --deep-muted:#A9C4BF;
+  --gold:#C9A45C; --wa:#1FA855; --mp:#009EE3; --alert:#8A3B2E; --alert-soft:#F6E7E3;
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111917; --surface:#19231F; --ink:#E6EDEB; --muted:#9DB0AD; --line:#2C3A38;
+  --accent:#7FC2B8; --accent-soft:#1E3330; --deep:#0C2522; --deep-ink:#EAF2F0; --deep-muted:#9CB9B4;
+  --gold:#D7B673; --alert:#F0A595; --alert-soft:#3A221D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111917; --surface:#19231F; --ink:#E6EDEB; --muted:#9DB0AD; --line:#2C3A38;
+  --accent:#7FC2B8; --accent-soft:#1E3330; --deep:#0C2522; --deep-ink:#EAF2F0; --deep-muted:#9CB9B4;
+  --gold:#D7B673; --alert:#F0A595; --alert-soft:#3A221D; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{margin:0;font-family:var(--display);font-weight:500;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.sos{background:var(--alert-soft);color:var(--alert);font-size:.85rem;text-align:center}
+.sos .wrap{padding-block:.45rem;max-width:1080px}
+.top{background:var(--deep);color:var(--deep-ink)}
+.top .wrap{padding-block:1.2rem 2.2rem;display:flex;flex-direction:column;gap:1rem}
+.who{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--deep-ink)}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.who span{display:flex;flex-direction:column;line-height:1.25}
+.who b{font-family:var(--display);font-weight:500;font-size:1.15rem}
+.who small{color:var(--deep-muted);font-size:.82rem}
+.top h1{font-size:clamp(1.8rem,5vw,2.5rem)}
+.top p{color:var(--deep-muted)}
+.steps{list-style:none;padding:0;margin:0;display:flex;gap:.5rem;flex-wrap:wrap;font-size:.85rem}
+.steps li{padding:.3rem .8rem;border-radius:999px;border:1px solid var(--deep-muted);color:var(--deep-muted)}
+.steps li.on{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:700}
+main .wrap{display:flex;flex-direction:column;gap:1.2rem;padding-block:1.6rem 4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:1rem}
+.card h2{font-size:1.4rem}
+.lbl{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.days{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.4rem;scroll-snap-type:x mandatory}
+.day{flex:none;scroll-snap-align:start;min-width:84px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:.6rem .7rem;text-align:center;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:.1rem}
+.day small{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.day span{font-size:.75rem;color:var(--muted)}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] span{color:var(--accent-soft)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.6rem}
+.time{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:.75rem .5rem;font:inherit;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.time[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.empty{color:var(--muted)}
+label{display:flex;flex-direction:column;gap:.35rem;font-size:.92rem;font-weight:600}
+input[type=text],input[type=tel]{font:inherit;font-weight:400;padding:.8rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.check{flex-direction:row;align-items:flex-start;gap:.6rem;font-weight:400;color:var(--muted);font-size:.9rem}
+.check input{margin-top:.25rem}
+.resumo{background:var(--accent-soft);border-radius:12px;padding:.9rem 1rem;font-size:.95rem}
+.resumo b{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;border-radius:999px;padding:1rem 1.4rem;line-height:1.2;width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-main{background:var(--accent);color:var(--surface)}
+.btn-mp{background:var(--mp);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.msg{font-size:.9rem;color:var(--alert)}
+.ok-head{display:flex;gap:.8rem;align-items:center}
+.ok-head i{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.passo{display:grid;grid-template-columns:28px 1fr;gap:.7rem;align-items:start}
+.passo > span{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.small{font-size:.85rem;color:var(--muted)}
+.loading{display:flex;gap:.6rem;align-items:center;color:var(--muted)}
+.loading::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.loading::before{animation:none}}
+footer{border-top:1px solid var(--line);padding-block:1.6rem 3rem;font-size:.85rem;color:var(--muted)}
+footer .wrap{display:flex;flex-direction:column;gap:.4rem;padding-block:0}
+</style>
+</head>
+<body>
+<div class="sos"><div class="wrap">Em crise ou risco imediato? Ligue <b>192 (SAMU)</b> ou <b>188 (CVV)</b>. A consulta online não atende emergências.</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="who" href="/"><img src="/avatar-dra-nathany.jpg" alt="Dra. Nathany Teixeira" width="52" height="52"><span><b>Dra. Nathany Teixeira</b><small>Médica · CRM-SP 242015</small></span></a>
+    <h1>Agende sua consulta online</h1>
+    <p>Escolha o horário, faça o pagamento pelo Mercado Pago e receba o link da consulta por vídeo.</p>
+    <ol class="steps" aria-label="Etapas">
+      <li id="st1" class="on">1. Horário</li><li id="st2">2. Seus dados</li><li id="st3">3. Pagamento</li>
+    </ol>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ETAPA 1 -->
+  <section class="card" id="etapa1" aria-labelledby="t1">
+    <span class="lbl">Etapa 1</span>
+    <h2 id="t1">Escolha o dia e o horário</h2>
+    <p class="loading" id="carregando">Carregando horários disponíveis…</p>
+    <div id="semHorario" hidden>
+      <p class="empty">No momento não há horários abertos para agendamento online. Fale pelo WhatsApp que encontramos um horário para você.</p>
+      <a class="btn btn-wa wa" href="#" style="margin-top:1rem">Falar pelo WhatsApp</a>
+    </div>
+    <div id="escolha" hidden>
+      <div class="days" id="dias" role="group" aria-label="Dias disponíveis"></div>
+      <div class="times" id="horas" role="group" aria-label="Horários disponíveis"></div>
+    </div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section class="card" id="etapa2" hidden aria-labelledby="t2">
+    <span class="lbl">Etapa 2</span>
+    <h2 id="t2">Seus dados</h2>
+    <p class="resumo" id="resumo"></p>
+    <form id="form" novalidate>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <label for="f-nome">Nome completo<input type="text" id="f-nome" autocomplete="name" required></label>
+        <label for="f-whats">WhatsApp com DDD<input type="tel" id="f-whats" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required></label>
+        <label class="check" for="f-ok"><input type="checkbox" id="f-ok" required><span id="politica"></span></label>
+        <p class="msg" id="msg" role="status"></p>
+        <button class="btn btn-main" type="submit" id="btnReservar">Reservar e ir para o pagamento</button>
+        <button class="btn" type="button" id="voltar" style="background:none;color:var(--accent);padding:.4rem">Escolher outro horário</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ETAPA 3 -->
+  <section class="card" id="etapa3" hidden aria-labelledby="t3">
+    <div class="ok-head"><i>✓</i><div><span class="lbl">Etapa 3</span><h2 id="t3">Horário reservado</h2></div></div>
+    <p class="resumo" id="resumo3"></p>
+    <p>Seu horário fica reservado por <span class="timer" id="timer">30:00</span>. Conclua o pagamento para garantir a consulta.</p>
+    <div class="passo"><span>1</span><div><a class="btn btn-mp" id="btnPagar" href="#" target="_blank" rel="noopener"><span>Pagar <b id="valorBtn"></b> no Mercado Pago</span></a><p class="small" style="margin-top:.4rem">Pix ou cartão, na página segura do Mercado Pago.</p></div></div>
+    <div class="passo"><span>2</span><div><a class="btn btn-wa" id="btnComprovante" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Já paguei: enviar comprovante</a><p class="small" style="margin-top:.4rem">Após a confirmação, você recebe pelo WhatsApp o link da sala de vídeo e o termo de consentimento da teleconsulta.</p></div></div>
+  </section>
+
+  <p class="small">Prefere falar antes? <a class="wa" href="#">Chame no WhatsApp</a>. Atendimento particular, com recibo para reembolso pelo plano de saúde.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Dra. Nathany Teixeira</strong> · Médica · CRM-SP 242015 · Consulta médica online para todo o Brasil</p>
+    <p>Atendimento por telemedicina conforme a Resolução CFM nº 2.314/2022. Seus dados são usados apenas para o agendamento, conforme a LGPD.</p>
+    <p><a href="/">Início</a> · <a href="/sobre.html">Sobre</a> · <a href="/agendar-consulta-online.html">Como funciona a consulta</a></p>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI ===== */
+const CONFIG = {
+  scriptUrl: "",                 // URL do App da Web do Google Apps Script (termina em /exec)
+  mercadoPago: "",               // link de pagamento do Mercado Pago (ex.: https://mpago.la/xxxx)
+  valor: "",                     // ex.: "R$ 300" (aparece no botão de pagamento)
+  minutosReserva: 30,            // igual ao MINUTOS_RESERVA da planilha
+  whatsapp: "5511983941062",
+  nome: "Dra. Nathany Teixeira",
+  politica: "Li e concordo: o horário só é confirmado após o pagamento; reagendamento pode ser solicitado com até 24 horas de antecedência.",
+  googleAds: "AW-828957492",
+  googleAdsLabel: ""             // rótulo da conversão (opcional)
+};
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const wa = t => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("a.wa").forEach(a => { a.href = wa("Olá, " + CONFIG.nome + "! Gostaria de agendar uma consulta online."); a.target = "_blank"; a.rel = "noopener"; });
+$("politica").textContent = CONFIG.politica;
+$("valorBtn").textContent = CONFIG.valor ? CONFIG.valor : "a consulta";
+
+const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const EXT = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+function info(data) { const [d, m, y] = data.split("/").map(Number); const dt = new Date(y, m - 1, d); return { d, m, y, wd: dt.getDay() }; }
+function rotulo(data, hora) { const i = info(data); return EXT[i.wd] + ", " + String(i.d).padStart(2, "0") + " de " + MESES[i.m - 1] + " às " + hora; }
+
+let horarios = [], diaSel = null, sel = null, reservado = null;
+
+function etapa(n) {
+  [1, 2, 3].forEach(k => { $("st" + k).classList.toggle("on", k === n); });
+  $("etapa1").hidden = n === 3; $("etapa2").hidden = n !== 2; $("etapa3").hidden = n !== 3;
+  if (n > 1) (n === 2 ? $("etapa2") : $("etapa3")).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function semHorario() { $("carregando").hidden = true; $("escolha").hidden = true; $("semHorario").hidden = false; }
+
+async function carregar() {
+  if (!CONFIG.scriptUrl) { semHorario(); return; }
+  try {
+    const r = await fetch(CONFIG.scriptUrl + "?acao=horarios", { cache: "no-store" });
+    const j = await r.json();
+    horarios = (j && j.ok && j.horarios) || [];
+  } catch (e) { horarios = []; }
+  $("carregando").hidden = true;
+  if (!horarios.length) { semHorario(); return; }
+  $("semHorario").hidden = true; $("escolha").hidden = false;
+  desenharDias();
+}
+
+function desenharDias() {
+  const dias = [...new Set(horarios.map(h => h.data))];
+  if (!diaSel || !dias.includes(diaSel)) diaSel = dias[0];
+  $("dias").innerHTML = "";
+  dias.forEach(d => {
+    const i = info(d), n = horarios.filter(h => h.data === d).length;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "day"; b.setAttribute("aria-pressed", d === diaSel);
+    b.innerHTML = "<small>" + SEMANA[i.wd] + "</small><b>" + String(i.d).padStart(2, "0") + "</b><span>" + MESES[i.m - 1] + " · " + n + (n > 1 ? " horários" : " horário") + "</span>";
+    b.onclick = () => { diaSel = d; desenharDias(); };
+    $("dias").appendChild(b);
+  });
+  $("horas").innerHTML = "";
+  horarios.filter(h => h.data === diaSel).forEach(h => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "time"; b.textContent = h.hora; b.setAttribute("aria-pressed", !!(sel && sel.id === h.id));
+    b.onclick = () => { sel = h; $("resumo").innerHTML = "Consulta online · <b>" + rotulo(h.data, h.hora) + "</b>"; $("msg").textContent = ""; desenharDias(); etapa(2); $("f-nome").focus({ preventScroll: true }); };
+    $("horas").appendChild(b);
+  });
+}
+
+$("voltar").onclick = () => { etapa(1); $("etapa1").scrollIntoView({ behavior: "smooth" }); };
+
+$("f-whats").addEventListener("input", e => {
+  let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+  if (v.length > 6) v = "(" + v.slice(0, 2) + ") " + v.slice(2, v.length - 4) + "-" + v.slice(-4);
+  else if (v.length > 2) v = "(" + v.slice(0, 2) + ") " + v.slice(2);
+  e.target.value = v;
+});
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nome = $("f-nome").value.trim(), whats = $("f-whats").value.replace(/\D/g, "");
+  if (!sel) { $("msg").textContent = "Escolha um horário."; return; }
+  if (nome.length < 3) { $("msg").textContent = "Informe seu nome completo."; $("f-nome").focus(); return; }
+  if (whats.length < 10) { $("msg").textContent = "Informe o WhatsApp com DDD."; $("f-whats").focus(); return; }
+  if (!$("f-ok").checked) { $("msg").textContent = "Marque que você concorda com as condições do agendamento."; return; }
+  $("btnReservar").disabled = true; $("btnReservar").textContent = "Reservando…"; $("msg").textContent = "";
+  let j = null;
+  try {
+    const r = await fetch(CONFIG.scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao: "reservar", id: sel.id, data: sel.data, hora: sel.hora, nome, whatsapp: whats }) });
+    j = await r.json();
+  } catch (err) { j = { ok: false, erro: "Não foi possível reservar agora. Verifique sua internet e tente de novo." }; }
+  $("btnReservar").disabled = false; $("btnReservar").textContent = "Reservar e ir para o pagamento";
+  if (!j || !j.ok) {
+    $("msg").textContent = (j && j.erro) || "Não foi possível reservar.";
+    horarios = horarios.filter(h => h.id !== sel.id); sel = null;
+    setTimeout(() => { etapa(1); carregar(); }, 1800);
+    return;
+  }
+  reservado = { nome, data: j.data, hora: j.hora };
+  const txt = rotulo(j.data, j.hora);
+  $("resumo3").innerHTML = "Consulta online · <b>" + txt + "</b><br>Paciente: " + nome.replace(/[<>&]/g, "");
+  $("btnPagar").href = CONFIG.mercadoPago || wa("Olá! Reservei a consulta de " + txt + " e gostaria de saber como pagar.");
+  $("btnComprovante").href = wa("Olá, " + CONFIG.nome + "! Sou " + nome + " e reservei a consulta online de " + txt + ". Segue o comprovante do pagamento.");
+  etapa(3); iniciarTimer(j.minutos || CONFIG.minutosReserva); conversao();
+});
+
+function iniciarTimer(min) {
+  const fim = Date.now() + min * 60000;
+  const t = setInterval(() => {
+    const s = Math.max(0, Math.round((fim - Date.now()) / 1000));
+    $("timer").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    if (!s) { clearInterval(t); $("timer").textContent = "encerrado"; }
+  }, 1000);
+}
+
+function conversao() {
+  try { if (window.gtag) { gtag("event", "generate_lead", { method: "agenda_online" }); if (CONFIG.googleAds && CONFIG.googleAdsLabel) gtag("event", "conversion", { send_to: CONFIG.googleAds + "/" + CONFIG.googleAdsLabel }); } } catch (e) {}
+}
+if (CONFIG.googleAds) { const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + CONFIG.googleAds; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag("js", new Date()); gtag("config", CONFIG.googleAds, { allow_ad_personalization_signals: false }); }
+
+carregar();
+</script>
+</body>
+</html>
